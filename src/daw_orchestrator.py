@@ -126,7 +126,7 @@ Output a JSON object with this structure:
   - voice: voice descriptor
   - volume: 0.0 to 1.0
   - pan: -1.0 to 1.0
-  - events: array of {time (seconds from start), duration, type ("line"), text}
+  - events: array of {{time: seconds, duration: seconds, type: "line", text: "..."}}
 - cells: the underlying Quilt cells (stage.setting, char.X.name, etc.)
 
 Make 2-3 characters and 6-10 events. Spread the events across the
@@ -214,11 +214,21 @@ def show_to_qzt(show: dict[str, Any]) -> dict[str, Any]:
             "kind": "value",
             "value": track.get("events", []),
         })
+    # The show's own cells might be a list (from z.ai) or might be missing
+    show_cells = show.get("cells", [])
+    if isinstance(show_cells, dict):
+        # Convert dict to list
+        show_cells_list = [{"path": k, "kind": "value", "value": v} for k, v in show_cells.items()]
+    elif isinstance(show_cells, list):
+        show_cells_list = show_cells
+    else:
+        show_cells_list = []
     return {
         "format": "quilt-z/1.0",
         "name": show.get("name", "Untitled show"),
         "bpm": show.get("bpm", 80),
-        "cells": cells + show.get("cells", []),
+        "cells": cells + show_cells_list,
+        "tracks": show.get("tracks", []),  # also include the track timeline
     }
 
 
