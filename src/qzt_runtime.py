@@ -92,7 +92,11 @@ class QZTRuntime:
 
     def __init__(self, manifest: dict[str, Any]) -> None:
         self.manifest = manifest
-        self.cells = {c["path"]: c for c in manifest.get("cells", [])}
+        cells = manifest.get("cells")
+        if cells is None:
+            # radio_orchestrator.py writes a flat {path: value} sheet.
+            cells = [{"path": k, "kind": "value", "value": v} for k, v in manifest.items()]
+        self.cells = {c["path"]: c for c in cells}
         self.values: dict[str, Any] = {}
         self._initial_values()
 

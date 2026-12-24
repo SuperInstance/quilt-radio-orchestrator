@@ -15,7 +15,7 @@
 </p>
 
 [![license](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](./LICENSE)
-[![python](https://img.shields.io/badge/python-%3E%3D3.8-blue.svg)](./src/radio_orchestrator.py)
+[![python](https://img.shields.io/badge/python-%3E%3D3.9-blue.svg)](./src/radio_orchestrator.py)
 [![models](https://img.shields.io/badge/models-3%20LLM%20APIs-purple.svg)](#how-it-works)
 [![deps](https://img.shields.io/badge/deps-zero%20%28urllib%20only%29-brightgreen.svg)](./src/radio_orchestrator.py)
 
@@ -90,7 +90,7 @@ export KIMI_TOKEN=...
 python3 src/radio_orchestrator.py --seed "3 characters: the Cook, the Ensign, the Bilge Pump. Setting: SS Lucineer, 0300. Mood: contemplative." --out my-sheet.json
 ```
 
-**Load the sheet into the radio-theater:**
+**Load the sheet into the radio-theater** (`radio-theater.html` is not in this repo):
 
 ```javascript
 // In radio-theater.html, replace the openingScript with:
@@ -104,11 +104,17 @@ const sheet = await fetch('my-sheet.json').then(r => r.json());
 python3 src/qzt_runtime.py my-sheet.json --opener web --save out.html
 ```
 
+The orchestrator needs all three tokens and Python 3.9 or newer. The runtime test needs none:
+
+```bash
+python3 -m unittest discover -s tests
+```
+
 ## ✦ How it fits in the ecosystem
 
 The orchestrator is one piece of a larger story:
 
-- **quilt-radio-theater.html** — the live demo of a Quilt sheet as a performance
+- **quilt-radio-theater.html** — a demo of a Quilt sheet as a performance (not in this repo, and no public link yet)
 - **qzt_runtime.py** — load and execute .qzt files
 - **quilt-pydantic-ai** — the Python type-safe implementation
 - **quilt-tutor** — the 1970s foundational polyformalism port
